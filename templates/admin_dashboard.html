@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin dashboard</h1>
+<div class="stats">
+  <div class="stat"><span>{{ loans|length }}</span>Books on loan</div>
+  <div class="stat warn"><span>{{ overdue|length }}</span>Overdue</div>
+</div>
+
+<div class="card">
+  <h2>Books currently issued</h2>
+  {% if loans %}
+  <table>
+    <tr><th>Book</th><th>Member</th><th>Issued</th><th>Due</th><th></th></tr>
+    {% for l in loans %}
+    <tr>
+      <td>{{ l.title }}</td><td>{{ l.member_name }}</td>
+      <td>{{ l.issue_date }}</td><td>{{ l.due_date }}</td>
+      <td>
+        <form method="post" action="{{ url_for('return_book', tx_id=l.id) }}">
+          <button class="small">Mark returned</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">No books are on loan.</p>{% endif %}
+</div>
+{% endblock %}

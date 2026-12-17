@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Welcome, {{ session.name }}</h1>
+
+{% if reminders %}
+<div class="card reminder">
+  <h2>⏰ Due-date reminders</h2>
+  <ul>
+    {% for r in reminders %}
+    <li>
+      <strong>{{ r.title }}</strong> is due on {{ r.due_date }}
+      {% if r.due_date < today %}<span class="badge late">overdue – fine is adding up</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<div class="card">
+  <h2>My books</h2>
+  {% if loans %}
+  <table>
+    <tr><th>Book</th><th>Issued</th><th>Due</th></tr>
+    {% for l in loans %}
+    <tr><td>{{ l.title }}</td><td>{{ l.issue_date }}</td><td>{{ l.due_date }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">You have no books issued. <a href="{{ url_for('books') }}">Browse the catalogue</a>.</p>{% endif %}
+</div>
+{% endblock %}

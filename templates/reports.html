@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Reports</h1>
+<div class="stats">
+  <div class="stat"><span>₹{{ total_fines }}</span>Fines collected</div>
+  <div class="stat warn"><span>{{ overdue|length }}</span>Overdue books</div>
+</div>
+
+<div class="card">
+  <h2>Overdue books</h2>
+  {% if overdue %}
+  <table>
+    <tr><th>Book</th><th>Member</th><th>Due</th><th>Days late</th><th>Fine so far</th></tr>
+    {% for o in overdue %}
+    <tr><td>{{ o.title }}</td><td>{{ o.member_name }}</td><td>{{ o.due_date }}</td>
+        <td>{{ o.days_late }}</td><td>₹{{ o.fine_so_far }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">Nothing is overdue.</p>{% endif %}
+</div>
+
+<div class="card">
+  <h2>Most popular titles</h2>
+  {% if popular %}
+  <table>
+    <tr><th>Title</th><th>Author</th><th>Times issued</th></tr>
+    {% for p in popular %}<tr><td>{{ p.title }}</td><td>{{ p.author }}</td><td>{{ p.times_issued }}</td></tr>{% endfor %}
+  </table>
+  {% else %}<p class="muted">No books have been issued yet.</p>{% endif %}
+</div>
+{% endblock %}

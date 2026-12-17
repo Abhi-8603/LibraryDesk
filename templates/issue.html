@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Issue a book</h1>
+<div class="card narrow">
+  <form method="post">
+    <label>Book
+      <select name="book_id" required>
+        {% for b in books %}
+        <option value="{{ b.id }}" {% if b.available <= 0 %}disabled{% endif %}>
+          {{ b.title }} ({{ b.available }} available)
+        </option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Student
+      <select name="member_id" required>
+        {% for m in members %}<option value="{{ m.id }}">{{ m.name }} ({{ m.username }})</option>{% endfor %}
+      </select>
+    </label>
+    <button type="submit">Issue for 14 days</button>
+  </form>
+</div>
+{% endblock %}
